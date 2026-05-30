@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تحديد المندوبين - نظام آمن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e5a3f 0%, #2d8f5f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background: white;
+            padding: 5px;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        header h1 {
+            font-size: 2.2em;
+            margin-bottom: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.05em;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        header .subtitle {
+            font-size: 0.95em;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .logo-img {
+                width: 80px;
+                height: 80px;
+            }
+
+            header h1 {
+                font-size: 1.6em;
+            }
+
+            header p {
+                font-size: 0.95em;
+            }
+
+            .logo-container {
+                gap: 15px;
+            }
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #1e5a3f;
+            border-color: #2d8f5f;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Tabs Content */
+        .tabs-content {
+            display: none;
+        }
+
+        .tabs-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ============ ADMIN PANEL ============ */
+        .admin-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .admin-panel h2 {
+            color: #1e5a3f;
+            margin-bottom: 25px;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-panel h2::before {
+            content: "⚙️";
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2d8f5f;
+            box-shadow: 0 0 8px rgba(45, 143, 95, 0.2);
+        }
+
+        .btn-primary {
+            background: #2d8f5f;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #1e5a3f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 90, 63, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-small {
+            padding: 10px 15px;
+            font-size: 0.9em;
+            width: auto;
+            display: inline-flex;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        /* States List for Admin */
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .state-card {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .state-card:hover {
+            border-color: #2d8f5f;
+            box-shadow: 0 4px 12px rgba(45, 143, 95, 0.2);
+        }
+
+        .state-card h4 {
+            color: #1e5a3f;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .state-card p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .code-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-sent {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* ============ USER PANEL ============ */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        /* User Panel Layout */
+        #user-panel {
+            width: 100%;
+        }
+
+        #user-panel .main-content {
+            grid-template-columns: 1fr;
+        }
+
+        .state-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            height: fit-content;
+            max-width: 600px;
+            margin: 0 auto;
+            margin-bottom: 20px;
+        }
+
+        .state-panel h2 {
+            color: #1e5a3f;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .state-panel h2::before {
+            content: "📍";
+        }
+
+        #stateSelect {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #2d8f5f;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            color: #1e5a3f;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        #stateSelect:hover {
+            box-shadow: 0 4px 12px rgba(45, 143, 95, 0.2);
+        }
+
+        #stateSelect:focus {
+            outline: none;
+            box-shadow: 0 0 12px rgba(45, 143, 95, 0.3);
+        }
+
+        #stateSelect option {
+            padding: 10px;
+            color: #333;
+            background: white;
+        }
+
+        .state-info {
+            background: #f0f7f4;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #1e5a3f;
+            font-weight: 500;
+        }
+
+        .state-list {
+            display: none;
+        }
+
+        .state-item {
+            display: none;
+        }
+
+        .state-number {
+            display: none;
+        }
+
+        /* Form Panel */
+        .form-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 700px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .form-panel h2 {
+            color: #1e5a3f;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+        }
+
+        .code-section {
+            background: #f0f7f4;
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 4px solid #2d8f5f;
+            margin-bottom: 20px;
+        }
+
+        .code-section h3 {
+            color: #1e5a3f;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .code-section h3::before {
+            content: "🔐";
+        }
+
+        .code-input-group {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+        }
+
+        .btn-verify {
+            background: #2d8f5f;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .btn-verify:hover {
+            background: #1e5a3f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 90, 63, 0.3);
+        }
+
+        .verification-status {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .verification-status.success {
+            background: #d4edda;
+            color: #155724;
+            display: flex;
+        }
+
+        .verification-status.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: flex;
+        }
+
+        /* Delegates Section */
+        .delegates-section {
+            background: #f0f7f4;
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 4px solid #2d8f5f;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .delegates-section.active {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .delegates-section h3 {
+            color: #1e5a3f;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .delegates-section h3::before {
+            content: "👥";
+        }
+
+        .delegates-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .delegate-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .delegate-input input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 2px solid #2d8f5f;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+
+        .btn-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-remove:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert.show {
+            display: flex;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #1e5a3f;
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: #f0f7f4;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs-nav {
+                flex-direction: column;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            color: #1e5a3f;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .close-modal {
+            background: #6c757d;
+        }
+
+        .close-modal:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="snte_logo.jpeg" alt="شعار النقابة الوطنية لعمال التربية" class="logo-img">
+                <div class="header-text">
+                    <h1>🔥 منصة تحديد المندوبين</h1>
+                    <p>النقابة الوطنية لعمال التربية</p>
+                    <p class="subtitle">Syndicat National des Travailleurs de l'Éducation</p>
+                </div>
+            </div>
+            <p style="margin-top: 10px; font-size: 1em;">المؤتمر السادس للنقابة - 2026</p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="switchTab('user-panel')">👥 منصة المندوبين</button>
+            <button class="tab-btn" onclick="switchTab('admin-panel')">⚙️ لوحة الإدارة</button>
+            <button class="tab-btn" onclick="switchTab('monitoring')">📊 المراقبة والإحصائيات</button>
+        </div>
+
+        <!-- ============ USER PANEL TAB ============ -->
+        <div id="user-panel" class="tabs-content active">
+            <div class="main-content">
+                <!-- State Selector -->
+                <div class="state-panel">
+                    <h2>اختر الولاية</h2>
+                    <select id="stateSelect" onchange="selectStateFromDropdown()">
+                        <option value="">-- اختر ولايتك --</option>
+                    </select>
+                    <div class="state-info" id="stateInfo">
+                        اختر ولايتك من القائمة أعلاه
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="form-panel">
+                    <h2>بيانات الولاية والمسؤول</h2>
+                    
+                    <div class="form-group">
+                        <label>رقم الولاية</label>
+                        <input type="text" id="stateNumber" readonly style="background: #f5f5f5;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>اسم الولاية</label>
+                        <input type="text" id="stateName" readonly style="background: #f5f5f5;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>الأمانة الولاية / المسؤول على اختيار المندوبين</label>
+                        <input type="text" id="responsibleName" placeholder="أدخل اسم المسؤول الكامل">
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="phoneNumber" placeholder="مثال: 213612345678">
+                    </div>
+
+                    <div class="alert alert-info" id="codeInfo">
+                        ℹ️ سيتم إرسال الكود السري إلى رقم الهاتف أعلاه. تحقق من رسالتك!
+                    </div>
+
+                    <!-- Code Verification -->
+                    <div class="code-section">
+                        <h3>التحقق من كود الإرسال</h3>
+                        <p style="color: #666; font-size: 0.9em; margin-bottom: 15px;">أدخل الكود الذي تلقيته عبر رسالة نصية</p>
+                        <div class="code-input-group">
+                            <input type="text" id="secretCode" placeholder="أدخل الكود السري من الرسالة" autocomplete="off" maxlength="10">
+                            <button class="btn-verify" onclick="verifyCode()">التحقق</button>
+                        </div>
+                        <div class="verification-status" id="verificationStatus"></div>
+                    </div>
+
+                    <!-- Delegates Section -->
+                    <div class="delegates-section" id="delegatesSection">
+                        <h3>قائمة المندوبين</h3>
+                        <div class="delegates-container" id="delegatesContainer"></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="submitData()" id="submitBtn" disabled>
+                            📤 إرسال البيانات
+                        </button>
+                        <button class="btn-secondary" onclick="clearForm()">
+                            🔄 تصحيح البيانات
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ ADMIN PANEL TAB ============ -->
+        <div id="admin-panel" class="tabs-content">
+            <div class="admin-panel">
+                <h2>لوحة التحكم الإدارية</h2>
+
+                <div class="alert alert-info" style="display: flex;">
+                    ℹ️ هنا يمكنك إدارة الأكواز السرية وإرسالها للمسؤولين
+                </div>
+
+                <!-- Send Code Section -->
+                <div style="background: #f0f7f4; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                    <h3 style="color: #1e5a3f; margin-bottom: 20px;">📤 إرسال كود سري لولاية</h3>
+                    <div class="admin-grid">
+                        <div class="form-group">
+                            <label>اختر الولاية</label>
+                            <select id="adminStateSelect" onchange="loadStateData()">
+                                <option value="">-- اختر ولاية --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف (للإرسال)</label>
+                            <input type="tel" id="adminPhoneInput" placeholder="213612345678">
+                        </div>
+                        <div class="form-group">
+                            <label>البريد الإلكتروني</label>
+                            <input type="email" id="adminEmailInput" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>طريقة الإرسال</label>
+                            <select id="deliveryMethod">
+                                <option value="sms">رسالة نصية (SMS)</option>
+                                <option value="email">بريد إلكتروني</option>
+                                <option value="both">الاثنين معاً</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-success" onclick="sendCodeToManager()">
+                        📨 إرسال الكود الآن
+                    </button>
+                </div>
+
+                <!-- States Overview -->
+                <h3 style="color: #1e5a3f; margin-bottom: 20px; font-size: 1.2em;">📋 حالة الولايات</h3>
+                <div class="states-grid" id="statesOverview"></div>
+            </div>
+        </div>
+
+        <!-- ============ MONITORING TAB ============ -->
+        <div id="monitoring" class="tabs-content">
+            <div style="background: white; border-radius: 12px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <h2 style="color: #1e5a3f; margin-bottom: 25px; font-size: 1.6em;">📊 المراقبة والإحصائيات</h2>
+
+                <div class="alert alert-info" style="display: flex;">
+                    ℹ️ يتم تحديث الإحصائيات تلقائياً عند إرسال البيانات من الولايات
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                    <div style="background: #e8f5f0; padding: 20px; border-radius: 10px; border-left: 4px solid #2d8f5f;">
+                        <h4 style="color: #1e5a3f; font-size: 0.9em; margin-bottom: 10px;">إجمالي الولايات</h4>
+                        <p style="font-size: 2em; font-weight: bold; color: #2d8f5f;" id="totalStates">69</p>
+                    </div>
+                    <div style="background: #d4edda; padding: 20px; border-radius: 10px; border-left: 4px solid #28a745;">
+                        <h4 style="color: #155724; font-size: 0.9em; margin-bottom: 10px;">أكواز مُرسلة</h4>
+                        <p style="font-size: 2em; font-weight: bold; color: #28a745;" id="codesSent">0</p>
+                    </div>
+                    <div style="background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 4px solid #ffc107;">
+                        <h4 style="color: #856404; font-size: 0.9em; margin-bottom: 10px;">بيانات مُرسلة</h4>
+                        <p style="font-size: 2em; font-weight: bold; color: #ffc107;" id="dataSubmitted">0</p>
+                    </div>
+                    <div style="background: #d1ecf1; padding: 20px; border-radius: 10px; border-left: 4px solid #17a2b8;">
+                        <h4 style="color: #0c5460; font-size: 0.9em; margin-bottom: 10px;">عدد المندوبين</h4>
+                        <p style="font-size: 2em; font-weight: bold; color: #17a2b8;" id="totalDelegates">0</p>
+                    </div>
+                </div>
+
+                <h3 style="color: #1e5a3f; margin-bottom: 20px;">📈 البيانات المرسلة</h3>
+                <div class="table-responsive">
+                    <table id="submissionsTable">
+                        <thead>
+                            <tr>
+                                <th>الولاية</th>
+                                <th>المسؤول</th>
+                                <th>الهاتف</th>
+                                <th>المندوبين</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: #999;">لم يتم إرسال أي بيانات حتى الآن</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h3>✅ تم بنجاح!</h3>
+            <p id="modalMessage"></p>
+            <div class="modal-buttons">
+                <button class="btn-primary close-modal" onclick="closeModal()">حسناً</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // All 69 Algerian states
+        const states = [
+            { id: 1, name: "أدرار", code: "ADR-PALM24" },
+            { id: 2, name: "الشلف", code: "CEH-TELL24" },
+            { id: 3, name: "الأغواط", code: "AGW-SEMI24" },
+            { id: 4, name: "أم البواقي", code: "OMB-COAL24" },
+            { id: 5, name: "باتنة", code: "BTN-MOUNT24" },
+            { id: 6, name: "بجاية", code: "BJY-CEDAR24" },
+            { id: 7, name: "بسكرة", code: "BSK-DATE24" },
+            { id: 8, name: "بشار", code: "BSH-DESERT24" },
+            { id: 9, name: "البليدة", code: "BLD-GREEN24" },
+            { id: 10, name: "البويرة", code: "BWR-PINE24" },
+            { id: 11, name: "تمراست", code: "TMT-OASIS24" },
+            { id: 12, name: "تبسة", code: "TBS-FARM24" },
+            { id: 13, name: "تلمسان", code: "TLM-CROP24" },
+            { id: 14, name: "تيارت", code: "TRT-PLAIN24" },
+            { id: 15, name: "تيزي وزو", code: "TIZ-MOUNT24" },
+            { id: 16, name: "الجزائر", code: "DZA-CAPT24" },
+            { id: 17, name: "الجلفة", code: "JLF-PLAIN24" },
+            { id: 18, name: "جيجل", code: "JJL-PORT24" },
+            { id: 19, name: "سطيف", code: "STF-CEREAL24" },
+            { id: 20, name: "سعيدة", code: "SAD-CORK24" },
+            { id: 21, name: "سكيكدة", code: "SKD-PORT24" },
+            { id: 22, name: "سيدي بلعباس", code: "SBA-VINE24" },
+            { id: 23, name: "عنابة", code: "ANB-PORT24" },
+            { id: 24, name: "قالمة", code: "QAL-AGRI24" },
+            { id: 25, name: "قسنطينة", code: "QSN-CITY24" },
+            { id: 26, name: "المدية", code: "MDY-GRAIN24" },
+            { id: 27, name: "مستغانم", code: "MST-FISH24" },
+            { id: 28, name: "المسيلة", code: "MSL-GRAIN24" },
+            { id: 29, name: "معسكر", code: "MSK-WINE24" },
+            { id: 30, name: "ورقلة", code: "WRG-OIL24" },
+            { id: 31, name: "وهران", code: "OHR-PORT24" },
+            { id: 32, name: "البيض", code: "BYD-SEMI24" },
+            { id: 33, name: "البليزي", code: "BLZ-SEMI24" },
+            { id: 34, name: "برج بوعريريج", code: "BBA-GRAIN24" },
+            { id: 35, name: "بومرداس", code: "BMD-PORT24" },
+            { id: 36, name: "الطارف", code: "TRF-BORDER24" },
+            { id: 37, name: "تندوف", code: "TND-DESERT24" },
+            { id: 38, name: "تيسمسيلت", code: "TSM-AGRI24" },
+            { id: 39, name: "الوادي", code: "WAD-OASIS24" },
+            { id: 40, name: "خنشلة", code: "KNS-FARM24" },
+            { id: 41, name: "سوق أهراس", code: "SQH-MARKET24" },
+            { id: 42, name: "نيابة", code: "NYB-REGION24" },
+            { id: 43, name: "ميلة", code: "MLA-AGRI24" },
+            { id: 44, name: "عين الدفلى", code: "AYN-SPRING24" },
+            { id: 45, name: "النعامة", code: "NUM-SEMI24" },
+            { id: 46, name: "عين تموشنت", code: "AYT-BORDER24" },
+            { id: 47, name: "غرداية", code: "GRD-DATE24" },
+            { id: 48, name: "غليزان", code: "GLZ-WINE24" },
+            { id: 49, name: "تيميمون", code: "TMN-OASIS24" },
+            { id: 50, name: "برج باجي مختار", code: "BBA-TRADE24" },
+            { id: 51, name: "أولاد جلال", code: "OJL-OASIS24" },
+            { id: 52, name: "بني عباس", code: "BNA-OASIS24" },
+            { id: 53, name: "عين صالح", code: "AYN-SALT24" },
+            { id: 54, name: "عين فزام", code: "AYF-GAS24" },
+            { id: 55, name: "توقرت", code: "TQR-DATE24" },
+            { id: 56, name: "جانت", code: "JNT-OASIS24" },
+            { id: 57, name: "المغير", code: "MGH-DESERT24" },
+            { id: 58, name: "المنيعة", code: "MNA-DESERT24" },
+            { id: 59, name: "أفلو", code: "AFL-SEMI24" },
+            { id: 60, name: "برقية", code: "BRQ-REGION24" },
+            { id: 61, name: "القنطرة", code: "QNT-GATE24" },
+            { id: 62, name: "بير الجائر", code: "BJR-DESERT24" },
+            { id: 63, name: "العريشة", code: "ARH-OASIS24" },
+            { id: 64, name: "قصر الشلالة", code: "QSR-FALL24" },
+            { id: 65, name: "عين وسارة", code: "AYW-WELL24" },
+            { id: 66, name: "مسعد", code: "MSD-PALM24" },
+            { id: 67, name: "قصر البخاري", code: "QSB-PALM24" },
+            { id: 68, name: "بوسعادة", code: "BSD-DATE24" },
+            { id: 69, name: "الأبيض سيدي", code: "ABS-REGION24" }
+        ];
+
+        let currentState = null;
+        let submittedData = [];
+        let codesHistory = {};
+
+        // Initialize
+        function init() {
+            renderStateList();
+            renderAdminStateSelect();
+            renderStatesOverview();
+            if (states.length > 0) {
+                selectState(states[0].id);
+            }
+        }
+
+        // Render state list for users
+        function renderStateList() {
+            const select = document.getElementById('stateSelect');
+            select.innerHTML = '<option value="">-- اختر ولايتك --</option>' + states.map(state => `
+                <option value="${state.id}">${state.id}. ${state.name}</option>
+            `).join('');
+        }
+
+        // Select state from dropdown
+        function selectStateFromDropdown() {
+            const stateId = parseInt(document.getElementById('stateSelect').value);
+            if (stateId) {
+                selectState(stateId);
+                document.getElementById('stateInfo').textContent = `✅ تم اختيار: ${currentState.name}`;
+            } else {
+                document.getElementById('stateInfo').textContent = 'اختر ولايتك من القائمة أعلاه';
+            }
+        }
+
+        // Render admin state select
+        function renderAdminStateSelect() {
+            const select = document.getElementById('adminStateSelect');
+            select.innerHTML = '<option value="">-- اختر ولاية --</option>' + states.map(state => `
+                <option value="${state.id}">${state.id}. ${state.name}</option>
+            `).join('');
+        }
+
+        // Render states overview for admin
+        function renderStatesOverview() {
+            const container = document.getElementById('statesOverview');
+            container.innerHTML = states.map(state => `
+                <div class="state-card">
+                    <h4>
+                        ${state.id}. ${state.name}
+                        <span class="code-status ${codesHistory[state.id] ? 'status-sent' : 'status-pending'}">
+                            ${codesHistory[state.id] ? '✅ مُرسل' : '⏳ في الانتظار'}
+                        </span>
+                    </h4>
+                    <p><strong>الكود:</strong> ${codesHistory[state.id]?.code ? '✓ تم الإرسال' : 'لم يُرسل بعد'}</p>
+                    <p><strong>تاريخ الإرسال:</strong> ${codesHistory[state.id]?.date || '-'}</p>
+                    <button class="btn-primary btn-small btn-info" onclick="openSendDialog(${state.id})">
+                        📨 إرسال
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Select state
+        function selectState(stateId) {
+            currentState = states.find(s => s.id === stateId);
+            
+            // Update dropdown
+            document.getElementById('stateSelect').value = stateId;
+            document.getElementById('stateInfo').textContent = `✅ تم اختيار: ${currentState.name}`;
+            
+            // Update form
+            document.getElementById('stateNumber').value = currentState.id;
+            document.getElementById('stateName').value = currentState.name;
+            document.getElementById('responsibleName').value = '';
+            document.getElementById('phoneNumber').value = '';
+            document.getElementById('secretCode').value = '';
+            document.getElementById('delegatesSection').classList.remove('active');
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('verificationStatus').textContent = '';
+        }
+
+        // Load state data in admin panel
+        function loadStateData() {
+            const stateId = document.getElementById('adminStateSelect').value;
+            if (!stateId) return;
+            const state = states.find(s => s.id == stateId);
+            if (state) {
+                // You can pre-fill other fields here if needed
+            }
+        }
+
+        // Open send dialog
+        function openSendDialog(stateId) {
+            const state = states.find(s => s.id === stateId);
+            document.getElementById('adminStateSelect').value = stateId;
+            document.getElementById('adminPhoneInput').focus();
+        }
+
+        // Send code to manager (simulation)
+        function sendCodeToManager() {
+            const stateId = document.getElementById('adminStateSelect').value;
+            const phone = document.getElementById('adminPhoneInput').value.trim();
+            const email = document.getElementById('adminEmailInput').value.trim();
+            const method = document.getElementById('deliveryMethod').value;
+
+            if (!stateId || (!phone && !email)) {
+                alert('الرجاء اختيار ولاية وإدخال رقم الهاتف أو البريد الإلكتروني');
+                return;
+            }
+
+            const state = states.find(s => s.id == stateId);
+            const code = state.code;
+
+            // Record sending
+            codesHistory[stateId] = {
+                code: code,
+                date: new Date().toLocaleString('ar-DZ'),
+                phone: phone,
+                email: email,
+                method: method
+            };
+
+            // Simulate sending
+            let message = `✅ تم إرسال الكود بنجاح!\n\n`;
+            if (method === 'sms' || method === 'both') {
+                message += `📱 رسالة نصية إلى: ${phone}\n`;
+            }
+            if (method === 'email' || method === 'both') {
+                message += `📧 بريد إلكتروني إلى: ${email}\n`;
+            }
+            message += `\n⏰ الوقت: ${new Date().toLocaleTimeString('ar-DZ')}`;
+
+            showModal(message);
+            updateAdminPanel();
+            
+            // Clear inputs
+            document.getElementById('adminPhoneInput').value = '';
+            document.getElementById('adminEmailInput').value = '';
+        }
+
+        // Verify code
+        function verifyCode() {
+            const inputCode = document.getElementById('secretCode').value.trim().toUpperCase();
+            const correctCode = currentState.code;
+            const status = document.getElementById('verificationStatus');
+
+            if (!inputCode) {
+                status.className = 'verification-status error';
+                status.innerHTML = '❌ الرجاء إدخال الكود';
+                return;
+            }
+
+            if (inputCode === correctCode) {
+                status.className = 'verification-status success';
+                status.innerHTML = '✅ تم التحقق بنجاح!';
+                
+                const numDelegates = Math.floor(Math.random() * 6) + 3;
+                showDelegatesSection(numDelegates);
+                
+                document.getElementById('submitBtn').disabled = false;
+            } else {
+                status.className = 'verification-status error';
+                status.innerHTML = '❌ كود غير صحيح. حاول مرة أخرى';
+                document.getElementById('delegatesSection').classList.remove('active');
+                document.getElementById('submitBtn').disabled = true;
+            }
+        }
+
+        // Show delegates section
+        function showDelegatesSection(numDelegates) {
+            const container = document.getElementById('delegatesContainer');
+            container.innerHTML = '';
+            
+            for (let i = 1; i <= numDelegates; i++) {
+                container.innerHTML += `
+                    <div class="delegate-input">
+                        <input type="text" placeholder="اسم المندوب ${i}" class="delegate-name">
+                        <button class="btn-remove" onclick="this.parentElement.remove()">×</button>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('delegatesSection').classList.add('active');
+        }
+
+        // Submit data
+        function submitData() {
+            const responsibleName = document.getElementById('responsibleName').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const delegateNames = Array.from(document.querySelectorAll('.delegate-name'))
+                .map(input => input.value.trim())
+                .filter(name => name !== '');
+
+            if (!responsibleName) {
+                alert('الرجاء إدخال اسم المسؤول');
+                return;
+            }
+
+            if (!phoneNumber) {
+                alert('الرجاء إدخال رقم الهاتف');
+                return;
+            }
+
+            if (delegateNames.length === 0) {
+                alert('الرجاء إدخال أسماء المندوبين');
+                return;
+            }
+
+            const submission = {
+                stateName: currentState.name,
+                stateId: currentState.id,
+                responsibleName: responsibleName,
+                phoneNumber: phoneNumber,
+                delegateCount: delegateNames.length,
+                delegates: delegateNames,
+                timestamp: new Date().toLocaleString('ar-DZ')
+            };
+
+            submittedData.push(submission);
+            showModal(`✅ تم إرسال بيانات ولاية ${currentState.name} بنجاح!\n\nعدد المندوبين: ${delegateNames.length}`);
+            
+            updateStats();
+            updateSubmissionsTable();
+            clearForm();
+        }
+
+        // Clear form
+        function clearForm() {
+            if (currentState) {
+                document.getElementById('responsibleName').value = '';
+                document.getElementById('phoneNumber').value = '';
+                document.getElementById('secretCode').value = '';
+                document.getElementById('delegatesSection').classList.remove('active');
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('verificationStatus').textContent = '';
+            }
+        }
+
+        // Update admin panel
+        function updateAdminPanel() {
+            renderStatesOverview();
+            document.getElementById('codesSent').textContent = Object.keys(codesHistory).length;
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('dataSubmitted').textContent = submittedData.length;
+            const totalDelegates = submittedData.reduce((sum, d) => sum + d.delegateCount, 0);
+            document.getElementById('totalDelegates').textContent = totalDelegates;
+        }
+
+        // Update submissions table
+        function updateSubmissionsTable() {
+            const tbody = document.querySelector('#submissionsTable tbody');
+            if (submittedData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">لم يتم إرسال أي بيانات حتى الآن</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = submittedData.map(data => `
+                <tr>
+                    <td>${data.stateName}</td>
+                    <td>${data.responsibleName}</td>
+                    <td>${data.phoneNumber}</td>
+                    <td>${data.delegateCount}</td>
+                    <td>${data.timestamp}</td>
+                    <td><span style="display: inline-block; padding: 6px 12px; border-radius: 20px; background: #d4edda; color: #155724; font-size: 0.85em; font-weight: 600;">✅ مرسل</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // Switch tabs
+        function switchTab(tabName) {
+            document.querySelectorAll('.tabs-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Modal functions
+        function showModal(message) {
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('successModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('show');
+        }
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
